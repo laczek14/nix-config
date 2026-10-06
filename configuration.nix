@@ -112,10 +112,10 @@ virtualisation.docker = {
     desktopManager.plasma6.enable = true;
 
     #flatpak
-    services.flatpak.enable = true;
+    flatpak.enable = true;
     
     # Default display manager for Plasma
-    services.displayManager.plasma-login-manager.enable = true;
+    displayManager.plasma-login-manager.enable = true;
     displayManager.defaultSession = "hyprland";
 
     #qbittorrent
