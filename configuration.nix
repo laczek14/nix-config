@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, lib, pkgs, pkgs-unstable, ... }:
+{ config, lib, pkgs, pkgs-unstable,stud, ... }:
 
 {
   imports =
@@ -20,24 +20,30 @@
 
   #packages
   environment.systemPackages = [
-  pkgs.firefox
-  pkgs.brave
+  pkgs.unstable.firefox
+  pkgs.unstable.brave
+  pkgs.vesktop
   pkgs.unstable.koboldcpp
   pkgs.unstable.llama-cpp
-  pkgs.mangohud
-  pkgs.goverlay
+  pkgs.unstable.mangohud
+  pkgs.unstable.goverlay
   pkgs.micro
   pkgs.vscode
   pkgs.lutris
   pkgs.heroic
   pkgs.prismlauncher
+  pkgs.unstable.rpcs3
   pkgs.hydralauncher
+  pkgs.stud.stud
   pkgs.krita
   pkgs.gimp
   pkgs.kdePackages.kdenlive
+  pkgs.audacity
+  pkgs.obs-studio
+  pkgs.easyeffects
   pkgs.wget
-  pkgs.mpv
-  pkgs.yt-dlp
+  pkgs.unstable.mpv
+  pkgs.unstable.yt-dlp
   pkgs.qbittorrent
   #dev
   pkgs.git
@@ -58,17 +64,16 @@
   pkgs.unstable.hyprlauncher
   pkgs.unstable.xdg-desktop-portal-hyprland
   #hyprland
-  pkgs.ffmpeg
+  pkgs.unstable.ffmpeg
   pkgs._7zz
   pkgs.unrar
   pkgs.fastfetch
-  pkgs.obs-studio
   pkgs.kdePackages.filelight
   pkgs.android-tools
-  pkgs.easyeffects
   pkgs.kdePackages.glaxnimate
   pkgs.any-nix-shell
   pkgs.kdePackages.partitionmanager
+  pkgs.openrgb
   ];
 
   programs.steam = {
@@ -120,6 +125,8 @@ virtualisation.docker = {
 
     #qbittorrent
     qbittorrent.enable = true;
+
+    hardware.openrgb.enable = true;
 
   #sunshine  
    sunshine = {
@@ -306,7 +313,13 @@ virtualisation.docker = {
       tbb
       glfw
       glfw3
-      
+      wayland
+      libGL
+      wayland-scanner
+      wayland-protocols
+      wayland-utils
+      libx11
+      mangohud
       # Other things from runtime
       flac
       freeglut

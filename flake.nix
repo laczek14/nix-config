@@ -25,9 +25,10 @@
     nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
     nixpkgs-prerelease.url = "github:nixos/nixpkgs/release-26.05";
+    stud.url = "github:CatPieLeaf/Stud";
 };
   
-  outputs = inputs@{ self, nixpkgs, nixpkgs-unstable, nixpkgs-prerelease, ... }: {
+  outputs = inputs@{ self, nixpkgs, nixpkgs-unstable, nixpkgs-prerelease,stud, ... }: {
     # NOTE: 'nixos' is the default hostname
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
        modules = [
@@ -38,10 +39,12 @@
                    inherit (final) config;
                    inherit (final.stdenv.hostPlatform) system;
                 };
-                prerelease = import nixpkgs-prerelease {
-                  inherit (final) config;
-                  inherit (final.stdenv.hostPlatform);	
-                };
+               # stud = import stud {
+                #  inherit (final) config;
+               #   inherit (final.stdenv.hostPlatform) system;	
+               # };
+               # Stud has no default.nix, only a flake — use its flake outputs:
+               stud = inputs.stud.packages.${final.stdenv.hostPlatform.system};
               })
             ];
           }
