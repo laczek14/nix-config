@@ -1,0 +1,152 @@
+{
+  "nodes": {
+    "crane": {
+      "locked": {
+        "lastModified": 1792350552,
+        "narHash": "sha256-292lvpvxTGKryKxh3/3tcIVi85CwYGdl4oOi113Sob8=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "e675a36b7377bebe41d548388a2501cbb16d380d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1795137884,
+        "narHash": "sha256-xVwloUjz7paCDnvN5dkrasmAGV+O6uyRUPFHxv2w3VA=",
+        "rev": "ab5c18fdedfc8f9bbc9d773f10a540790e2787a7",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.14894.ab5c18fdedfc/nixexprs.tar.zst"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst"
+      }
+    },
+    "nixpkgs-prerelease": {
+      "locked": {
+        "lastModified": 1795203164,
+        "narHash": "sha256-eB4PIlCxkUWDC9zEUVo4jsNR6DpvNoSKl2a+LQA76sw=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "3730e99f0ca537dc1332ca277ce074466b30c863",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "release-26.05",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs-unstable": {
+      "locked": {
+        "lastModified": 1795085501,
+        "narHash": "sha256-kqy60mdSH4GQAv3kzSeefteaiCv9arf3P+auosZrpo0=",
+        "rev": "0bb8272318b4ca41bf0edc6224df3e3e3046b70d",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1124497.0bb8272318b4/nixexprs.tar.zst"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1791260994,
+        "narHash": "sha256-Miqqk/ammqnTUxaoCyvtwoPeLbI1ksFyLxi/CazZpWY=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "151fa4e8ddfdd8dd25d945ad94ed54a13de9f6e4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "nixpkgs-prerelease": "nixpkgs-prerelease",
+        "nixpkgs-unstable": "nixpkgs-unstable",
+        "stud": "stud"
+      }
+    },
+    "rosemary": {
+      "inputs": {
+        "crane": "crane",
+        "nixpkgs": [
+          "stud",
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "lastModified": 1795056948,
+        "narHash": "sha256-QEG937dBXfNQWUmWanmrjP902+AIi2skUrhCyia4i8o=",
+        "owner": "CatPieLeaf",
+        "repo": "rosemary-stud",
+        "rev": "5a9f71e4689145be5248d1312048d199941fbf61",
+        "type": "github"
+      },
+      "original": {
+        "owner": "CatPieLeaf",
+        "ref": "stud",
+        "repo": "rosemary-stud",
+        "type": "github"
+      }
+    },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "stud",
+          "rosemary",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793348683,
+        "narHash": "sha256-qv+P8z2xS5Xdws5Kigvr/WKJiaJSa6Ke8iH7ozmO53w=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "96a0986b0486341fbc163fa2fabc6d3b44cdcbf1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "stud": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2",
+        "rosemary": "rosemary"
+      },
+      "locked": {
+        "lastModified": 1795198914,
+        "narHash": "sha256-sjzM6R66V7P53xZTx62JnUHx36Iyzc3nRnnCdDlinzg=",
+        "owner": "CatPieLeaf",
+        "repo": "Stud",
+        "rev": "a84b576785204a5d9c5ee35f0f9b81e8dd60e93a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "CatPieLeaf",
+        "repo": "Stud",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

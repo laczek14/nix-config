@@ -34,7 +34,7 @@
   pkgs.prismlauncher
   pkgs.unstable.rpcs3
   pkgs.hydralauncher
-  pkgs.stud.stud
+  #pkgs.stud.stud
   pkgs.krita
   pkgs.gimp
   pkgs.kdePackages.kdenlive
