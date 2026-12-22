@@ -23,12 +23,11 @@
     # i.e. nixos-24.11
     # Use `nix flake update` to update the flake to the latest revision of the chosen release channel.
     nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
-    nixpkgs-prerelease.url = "github:nixos/nixpkgs/release-26.05";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     stud.url = "github:CatPieLeaf/Stud";
 };
   
-  outputs = inputs@{ self, nixpkgs, nixpkgs-unstable, nixpkgs-prerelease,stud, ... }: {
+  outputs = inputs@{ self, nixpkgs, nixpkgs-unstable,stud, ... }: {
     # NOTE: 'nixos' is the default hostname
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
        modules = [

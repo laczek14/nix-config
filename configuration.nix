@@ -2,15 +2,25 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, lib, pkgs, pkgs-unstable,stud, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  pkgs-unstable,
+  stud,
+  ...
+}:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+  ];
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
@@ -20,67 +30,77 @@
 
   #packages
   environment.systemPackages = [
-  pkgs.unstable.firefox
-  pkgs.unstable.brave
-  pkgs.vesktop
-  pkgs.unstable.koboldcpp
-  pkgs.unstable.llama-cpp
-  pkgs.unstable.mangohud
-  pkgs.unstable.goverlay
-  pkgs.micro
-  pkgs.vscode
-  pkgs.lutris
-  pkgs.heroic
-  pkgs.prismlauncher
-  pkgs.unstable.rpcs3
-  pkgs.hydralauncher
-  #pkgs.stud.stud
-  pkgs.krita
-  pkgs.gimp
-  pkgs.kdePackages.kdenlive
-  pkgs.audacity
-  pkgs.obs-studio
-  pkgs.easyeffects
-  pkgs.wget
-  pkgs.unstable.mpv
-  pkgs.unstable.yt-dlp
-  pkgs.qbittorrent
-  #dev
-  pkgs.git
-  pkgs.nodejs
-  pkgs.jetbrains.rider
-  pkgs.github-desktop
-  pkgs.dotnet-sdk_10
-  pkgs.dotnet-runtime_10
-  pkgs.glfw
-  pkgs.glfw3
-  #dev
-  #hyprland
-  pkgs.unstable.noctalia
-  pkgs.grim
-  pkgs.satty
-  pkgs.kitty
-  pkgs.unstable.hyprpolkitagent
-  pkgs.unstable.hyprlauncher
-  pkgs.unstable.xdg-desktop-portal-hyprland
-  #hyprland
-  pkgs.unstable.ffmpeg
-  pkgs._7zz
-  pkgs.unrar
-  pkgs.fastfetch
-  pkgs.kdePackages.filelight
-  pkgs.android-tools
-  pkgs.kdePackages.glaxnimate
-  pkgs.any-nix-shell
-  pkgs.kdePackages.partitionmanager
-  pkgs.openrgb
+    pkgs.unstable.firefox
+    pkgs.unstable.brave
+    pkgs.vesktop
+    pkgs.unstable.koboldcpp
+    pkgs.unstable.llama-cpp-cuda
+    pkgs.unstable.mangohud
+    pkgs.unstable.goverlay
+    pkgs.lutris
+    pkgs.heroic
+    pkgs.prismlauncher
+    pkgs.unstable.rpcs3
+    pkgs.unstable.pcsx2
+    pkgs.hydralauncher
+    #pkgs.stud.stud
+    pkgs.krita
+    pkgs.gimp
+    pkgs.kdePackages.kdenlive
+    pkgs.audacity
+    pkgs.obs-studio
+    pkgs.easyeffects
+    pkgs.wget
+    pkgs.unstable.mpv
+    pkgs.unstable.yt-dlp
+    pkgs.qbittorrent
+    #dev
+    pkgs.git
+    pkgs.nodejs
+    #some kind of issue! Later fix!
+    #pkgs.jetbrains.rider
+    pkgs.micro
+    pkgs.unstable.vscode
+    pkgs.unstable.nixfmt
+    pkgs.unstable.nixpkgs-fmt
+    pkgs.unstable.nixd
+    pkgs.github-desktop
+    pkgs.dotnet-sdk_10
+    pkgs.dotnet-runtime_10
+    pkgs.glfw
+    pkgs.glfw3
+    pkgs.direnv
+    #dev
+    #hyprland
+    pkgs.unstable.noctalia
+    pkgs.grim
+    pkgs.satty
+    pkgs.kitty
+    pkgs.unstable.hyprpolkitagent
+    pkgs.unstable.hyprlauncher
+    pkgs.unstable.xdg-desktop-portal-hyprland
+    #hyprland
+    pkgs.unstable.ffmpeg
+    pkgs._7zz
+    pkgs.unrar
+    pkgs.fastfetch
+    pkgs.kdePackages.filelight
+    pkgs.android-tools
+    pkgs.kdePackages.glaxnimate
+    pkgs.any-nix-shell
+    pkgs.kdePackages.partitionmanager
+    pkgs.openrgb
+    pkgs.htop
+    pkgs.unstable.freetube
   ];
 
+  nix.settings.auto-optimise-store = true;
+
   programs.steam = {
-  enable = true;
-};
-programs.gamemode.enable = true;
- programs.fish.enable = true;
+    enable = true;
+  };
+  programs.gamemode.enable = true;
+  programs.fish.enable = true;
   programs.bash.interactiveShellInit = ''
     if [[ $(${pkgs.procps}/bin/ps --no-header --pid=$PPID --format=comm) != "fish" && -z ''${BASH_EXECUTION_STRING} ]]
     then
@@ -90,22 +110,22 @@ programs.gamemode.enable = true;
   '';
   #fixing nix shell on fish
   programs.fish.interactiveShellInit = ''
-      ${pkgs.any-nix-shell}/bin/any-nix-shell fish --info-right | source
-    '';
+    ${pkgs.any-nix-shell}/bin/any-nix-shell fish --info-right | source
+    ${pkgs.direnv}/bin/direnv hook ${pkgs.fish}/bin/fish | source
+  '';
 
   nixpkgs.config = {
-  allowUnfree = true;
-  cudaSupport = true;
-  #cudaCapabilities = [ "sm_86" ];
-  
-};
+    allowUnfree = true;
+    cudaSupport = true;
+    #cudaCapabilities = [ "sm_86" ];
 
+  };
 
-#docker
-virtualisation.docker = {
-  enable = true;
-};
- hardware.nvidia-container-toolkit.enable = true;
+  #docker
+  virtualisation.docker = {
+    enable = true;
+  };
+  hardware.nvidia-container-toolkit.enable = true;
   # Prevents: - Option enableNvidia on x86_64 requires 32-bit support libraries
   # Regular Docker
   virtualisation.docker.daemon.settings.features.cdi = true;
@@ -118,9 +138,9 @@ virtualisation.docker = {
 
     #flatpak
     flatpak.enable = true;
-    
-    # Default display manager for Plasma
-    displayManager.plasma-login-manager.enable = true;
+
+    #DisplayManager
+    displayManager.sddm.enable = true;
     displayManager.defaultSession = "hyprland";
 
     #qbittorrent
@@ -128,24 +148,24 @@ virtualisation.docker = {
 
     hardware.openrgb.enable = true;
 
-  #sunshine  
-   sunshine = {
-    enable = true;
-    autoStart = false;  # optional: starts Sunshine automatically on login
-    capSysAdmin = true;
-    openFirewall = true;
-    package = pkgs.sunshine.override {
+    #sunshine
+    sunshine = {
+      enable = true;
+      autoStart = false; # optional: starts Sunshine automatically on login
+      capSysAdmin = true;
+      openFirewall = true;
+      package = pkgs.sunshine.override {
         cudaSupport = true;
         cudaPackages = pkgs.cudaPackages;
       };
-  };
-  
-  avahi.publish.enable = true;
-  avahi.publish.userServices = true;
-  
+    };
+
+    avahi.publish.enable = true;
+    avahi.publish.userServices = true;
+
     # Optionally enable xserver
     # xserver.enable = true;
-  };  
+  };
 
   #enable hyprland
   programs.hyprland.enable = true;
@@ -154,10 +174,10 @@ virtualisation.docker = {
 
   #screensharing
   xdg.portal = {
-      enable = true;
-    };
+    enable = true;
+  };
 
-   networking.hostName = "laczek"; # Define your hostname.
+  networking.hostName = "laczek"; # Define your hostname.
 
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
@@ -166,58 +186,60 @@ virtualisation.docker = {
   networking.wireless.iwd.enable = true;
 
   # Set your time zone.
-   time.timeZone = "Europe/Warsaw";
+  time.timeZone = "Europe/Warsaw";
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
   # Select internationalisation properties.
-   i18n.defaultLocale = "en_US.UTF-8";
-   console = {
-     font = "Lat2-Terminus16";
-     #keyMap = "pl";
-     useXkbConfig = true; # use xkb.options in tty.
-   };
+  i18n.defaultLocale = "en_US.UTF-8";
+  console = {
+    font = "Lat2-Terminus16";
+    #keyMap = "pl";
+    useXkbConfig = true; # use xkb.options in tty.
+  };
 
   # Enable the X11 windowing system.
   services.xserver.enable = true;
 
-#nvidia driver
+  #nvidia driver
   hardware.graphics.enable = true;
-  services.xserver.videoDrivers = [  "nvidia" ];
+  services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia.open = true;
   hardware.nvidia.modesetting.enable = true;
-  
 
   # Configure keymap in X11
   # services.xserver.xkb.layout = "us";
   # services.xserver.xkb.options = "eurosign:e,caps:escape";
 
   # Enable CUPS to print documents.
-   services.printing.enable = true;
+  services.printing.enable = true;
 
   # Enable sound.
   # services.pulseaudio.enable = true;
   # OR
-   services.pipewire = {
-     enable = true;
-     pulse.enable = true;
-   };
+  services.pipewire = {
+    enable = true;
+    pulse.enable = true;
+  };
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-   users.users.laczek = {
-     isNormalUser = true;
-     extraGroups = [ "wheel" "NetworkManager" ]; # Enable ‘sudo’ for the user.
-     packages = with pkgs; [
+  users.users.laczek = {
+    isNormalUser = true;
+    extraGroups = [
+      "wheel"
+      "NetworkManager"
+    ]; # Enable ‘sudo’ for the user.
+    packages = with pkgs; [
 
-     ];
-   };
+    ];
+  };
 
-#https://nix.dev/guides/faq#how-to-run-non-nix-executables
+  #https://nix.dev/guides/faq#how-to-run-non-nix-executables
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [
@@ -236,7 +258,7 @@ virtualisation.docker = {
       util-linux
       xz
       systemd
-      
+
       # My own additions
       xorg.libXcomposite
       xorg.libXtst
@@ -255,11 +277,10 @@ virtualisation.docker = {
 
       # Required
       glib
-      gtk2
 
       # Inspired by steam
       # https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/st/steam/package.nix#L36-L85
-      networkmanager      
+      networkmanager
       vulkan-loader
       libgbm
       libdrm
@@ -268,7 +289,7 @@ virtualisation.docker = {
       pciutils
       zenity
       # glibc_multi.bin # Seems to cause issue in ARM
-      
+
       # # Without these it silently fails
       xorg.libXinerama
       xorg.libXcursor
@@ -277,7 +298,6 @@ virtualisation.docker = {
       xorg.libXi
       xorg.libSM
       xorg.libICE
-      gnome2.GConf
       nspr
       nss
       cups
@@ -288,7 +308,7 @@ virtualisation.docker = {
       ffmpeg
       # Only libraries are needed from those two
       libudev0-shim
-      
+
       # needed to run unity
       gtk3
       icu
@@ -300,7 +320,7 @@ virtualisation.docker = {
       # it will segfault when opening files if you don’t do:
       # export XDG_DATA_DIRS=/nix/store/0nfsywbk0qml4faa7sk3sdfmbd85b7ra-gsettings-desktop-schemas-43.0/share/gsettings-schemas/gsettings-desktop-schemas-43.0:/nix/store/rkscn1raa3x850zq7jp9q3j5ghcf6zi2-gtk+3-3.24.35/share/gsettings-schemas/gtk+3-3.24.35/:$XDG_DATA_DIRS
       # other issue: (Unity:377230): GLib-GIO-CRITICAL **: 21:09:04.706: g_dbus_proxy_call_sync_internal: assertion 'G_IS_DBUS_PROXY (proxy)' failed
-      
+
       # Verified games requirements
       xorg.libXt
       xorg.libXmu
@@ -325,7 +345,6 @@ virtualisation.docker = {
       freeglut
       libjpeg
       libpng
-      libpng12
       libsamplerate
       libmikmod
       libtheora
@@ -337,9 +356,6 @@ virtualisation.docker = {
       SDL_mixer
       SDL2_ttf
       SDL2_mixer
-      libappindicator-gtk2
-      libdbusmenu-gtk2
-      libindicator-gtk2
       libcaca
       libcanberra
       libgcrypt
@@ -378,7 +394,7 @@ virtualisation.docker = {
       fribidi
       librsvg
       # https://github.com/nix-community/nix-ld/issues/95#issuecomment-3041993870
-      (runCommand "librsvg" {} ''
+      (runCommand "librsvg" { } ''
         mkdir -p $out/lib/gdk-pixbuf-2.0/2.10.0/loaders
         ln -s "${librsvg}/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader_svg.so" "$out/lib/libpixbufloader-svg.so"
       '')
@@ -396,10 +412,9 @@ virtualisation.docker = {
       xorg.xcbutilimage
       xorg.xcbutilkeysyms
       xorg.xcbutilrenderutil
-      
-    ];
-  };  
 
+    ];
+  };
 
   # programs.firefox.enable = true;
 
@@ -423,7 +438,7 @@ virtualisation.docker = {
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
   #change to a better backend
-   networking.nftables.enable = true;
+  networking.nftables.enable = true;
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
   # networking.firewall.allowedUDPPorts = [ ... ];
@@ -455,4 +470,3 @@ virtualisation.docker = {
   system.stateVersion = "26.05"; # Did you read the comment?
 
 }
-

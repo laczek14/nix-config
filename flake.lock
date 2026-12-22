@@ -2,11 +2,11 @@
   "nodes": {
     "crane": {
       "locked": {
-        "lastModified": 1792350552,
-        "narHash": "sha256-292lvpvxTGKryKxh3/3tcIVi85CwYGdl4oOi113Sob8=",
+        "lastModified": 1796168165,
+        "narHash": "sha256-YWX0RjFUUEPLpV0YAtHc9YNWkcR8Y7RDJ97E5Dmo5gE=",
         "owner": "ipetkov",
         "repo": "crane",
-        "rev": "e675a36b7377bebe41d548388a2501cbb16d380d",
+        "rev": "5b11710bb76ad7a97764dc630775a89d34d8c019",
         "type": "github"
       },
       "original": {
@@ -17,40 +17,24 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1795137884,
-        "narHash": "sha256-xVwloUjz7paCDnvN5dkrasmAGV+O6uyRUPFHxv2w3VA=",
-        "rev": "ab5c18fdedfc8f9bbc9d773f10a540790e2787a7",
+        "lastModified": 1797808816,
+        "narHash": "sha256-KIei5/P2qnEPGGAy4bjNXmIv9kI39Ew7CAYHNIibMdo=",
+        "rev": "1fbe61b5b2777efca71359c92e61e1a638760997",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.14894.ab5c18fdedfc/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.3221.1fbe61b5b277/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
-        "url": "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst"
-      }
-    },
-    "nixpkgs-prerelease": {
-      "locked": {
-        "lastModified": 1795203164,
-        "narHash": "sha256-eB4PIlCxkUWDC9zEUVo4jsNR6DpvNoSKl2a+LQA76sw=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "3730e99f0ca537dc1332ca277ce074466b30c863",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "release-26.05",
-        "repo": "nixpkgs",
-        "type": "github"
+        "url": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst"
       }
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1795085501,
-        "narHash": "sha256-kqy60mdSH4GQAv3kzSeefteaiCv9arf3P+auosZrpo0=",
-        "rev": "0bb8272318b4ca41bf0edc6224df3e3e3046b70d",
+        "lastModified": 1797460341,
+        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1124497.0bb8272318b4/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -76,7 +60,6 @@
     "root": {
       "inputs": {
         "nixpkgs": "nixpkgs",
-        "nixpkgs-prerelease": "nixpkgs-prerelease",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "stud": "stud"
       }
@@ -91,11 +74,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1795056948,
-        "narHash": "sha256-QEG937dBXfNQWUmWanmrjP902+AIi2skUrhCyia4i8o=",
+        "lastModified": 1797589955,
+        "narHash": "sha256-Ynu6UzNR7WG/xL8ZhjZ6OV6h1EZeCerMpm13ui3oujE=",
         "owner": "CatPieLeaf",
         "repo": "rosemary-stud",
-        "rev": "5a9f71e4689145be5248d1312048d199941fbf61",
+        "rev": "fab7853719e90d4be3a87bd3625b5e4406fb55dc",
         "type": "github"
       },
       "original": {
@@ -114,11 +97,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793348683,
-        "narHash": "sha256-qv+P8z2xS5Xdws5Kigvr/WKJiaJSa6Ke8iH7ozmO53w=",
+        "lastModified": 1796734815,
+        "narHash": "sha256-16u9PWMkrOfMsOO8p2urejRYNYy7N71Dotu7C5t1x08=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "96a0986b0486341fbc163fa2fabc6d3b44cdcbf1",
+        "rev": "00937cecb042acd8f76a06824f4af5c2fad1b043",
         "type": "github"
       },
       "original": {
@@ -133,11 +116,11 @@
         "rosemary": "rosemary"
       },
       "locked": {
-        "lastModified": 1795198914,
-        "narHash": "sha256-sjzM6R66V7P53xZTx62JnUHx36Iyzc3nRnnCdDlinzg=",
+        "lastModified": 1797881861,
+        "narHash": "sha256-jyIxyO/PxwG3hKLhfwmPbc+FF8VtnPe9cTqolsceeiw=",
         "owner": "CatPieLeaf",
         "repo": "Stud",
-        "rev": "a84b576785204a5d9c5ee35f0f9b81e8dd60e93a",
+        "rev": "957720d39b267fba10101c39c437860a2d62136b",
         "type": "github"
       },
       "original": {
